@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radha Mens Video Scripts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Catamaran:wght@600;800&family=Noto+Sans+Tamil:wght@400;500&display=swap">
+<style>
+/* Layout: a shooting board. Same navy and tape-measure look as the other pages; each card reads like a cue card held next to the camera. Presentation styling only, not the brand palette. */
+:root {
+  --bg: #f5f6f8; --paper: #ffffff; --ink: #16202e; --muted: #5a6577; --line: #dde1e8;
+  --navy: #1b2a41; --navy-fg: #eef1f6; --tape: #d9a520; --tape-ink: #2a1f00;
+  --sh: #2f5d8a; --pt: #6b4f2a; --bz: #5b3f78; --ok: #2e7d4f; --soft: #eef1f6;
+  --f-display: "DM Serif Display", Georgia, serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-ta-head: "Catamaran", "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif;
+  --f-ta: "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141c; --paper: #161d28; --ink: #e6eaf0; --muted: #9aa5b5; --line: #273142;
+  --navy: #0b111a; --navy-fg: #e6eaf0; --tape: #e0b23a; --tape-ink: #241a00;
+  --sh: #7fb0de; --pt: #d0ab7a; --bz: #b99ae0; --ok: #5fc08a; --soft: #1c2533; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141c; --paper: #161d28; --ink: #e6eaf0; --muted: #9aa5b5; --line: #273142;
+  --navy: #0b111a; --navy-fg: #e6eaf0; --tape: #e0b23a; --tape-ink: #241a00;
+  --sh: #7fb0de; --pt: #d0ab7a; --bz: #b99ae0; --ok: #5fc08a; --soft: #1c2533; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.ta { font-family: var(--f-ta); }
+:focus-visible { outline: 2px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--navy); color: var(--navy-fg); padding-block: 2rem 2.2rem; }
+.hero .wrap { display: grid; gap: 1rem; }
+.hero .eyebrow { color: color-mix(in srgb, var(--navy-fg) 65%, transparent); }
+.hero h1 { font-family: var(--f-ta-head); font-weight: 800; font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.15; }
+.hero .sub { font-family: var(--f-display); font-size: 1.25rem; opacity: .9; }
+.hero p { opacity: .88; max-width: 70ch; }
+nav.top { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; }
+nav.top a { color: var(--navy-fg); opacity: .8; text-decoration: none; border-bottom: 1px solid transparent; }
+nav.top a:hover, nav.top a[aria-current="page"] { opacity: 1; border-bottom-color: var(--tape); }
+.tape { height: 22px; background-color: var(--tape); background-image:
+  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 10px),
+  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 50px);
+  background-size: 100% 6px, 100% 12px; background-repeat: repeat-x; }
+
+main { padding-block: 2rem 3rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1.5rem; }
+.stat b { display: block; font-family: var(--f-display); font-size: 2.2rem; font-weight: 400; line-height: 1; }
+.stat span { font-size: .8rem; color: var(--muted); }
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+.howto div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; font-size: .88rem; color: var(--muted); min-width: 0; }
+.howto b { display: block; color: var(--ink); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .2rem; }
+
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem; }
+.controls label { font-size: .8rem; color: var(--muted); display: grid; gap: .25rem; min-width: 0; }
+select, input[type="search"] { font: inherit; font-size: .9rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); min-width: 0; max-width: 100%; }
+select { font-family: var(--f-ta), var(--f-body); }
+input[type="search"] { width: min(280px, 100%); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .88rem; padding: .5rem .85rem; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--navy-fg); }
+.seg small { opacity: .7; font-family: var(--f-mono); margin-left: .3rem; }
+.count { font-size: .85rem; color: var(--muted); margin-left: auto; }
+
+.mhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin: 1.5rem 0 .75rem; }
+.mhead h2 { font-family: var(--f-ta-head); font-weight: 800; font-size: 1.45rem; }
+.mhead .en { font-family: var(--f-display); font-size: 1.1rem; color: var(--muted); }
+.mhead span.mono { font-size: .78rem; color: var(--muted); }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .8rem; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.card .top { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.id { font-family: var(--f-mono); font-size: .8rem; }
+.badge { font-size: .64rem; font-weight: 600; letter-spacing: .06em; padding: .1rem .45rem; border-radius: 4px; border: 1px solid currentColor; }
+.badge.SH { color: var(--sh); } .badge.PT { color: var(--pt); } .badge.BZ { color: var(--bz); }
+.hook { font-family: var(--f-ta-head); font-weight: 800; font-size: 1.28rem; line-height: 1.35; }
+.tl { font-size: .86rem; color: var(--muted); font-style: italic; }
+.msg { font-family: var(--f-ta); font-size: .95rem; line-height: 1.6; border-left: 3px solid var(--tape); padding-left: .7rem; }
+.msg + .tl { padding-left: calc(.7rem + 3px); }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; border-top: 1px dashed var(--line); padding-top: .6rem; }
+.btn { font: inherit; font-size: .78rem; padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.btn.done { color: var(--ok); border-color: var(--ok); }
+.shots { display: none; background: var(--soft); border-radius: 6px; padding: .7rem .8rem; font-size: .84rem; }
+.shots.open { display: block; }
+.shots ol { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.shots b { font-family: var(--f-mono); font-weight: 500; font-size: .74rem; color: var(--muted); }
+.empty { padding: 2rem; text-align: center; color: var(--muted); }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .count { margin-left: 0; width: 100%; } .list { grid-template-columns: 1fr; } }
+
+.pager { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: center; margin-block: 1.2rem; }
+.pager:empty { display: none; }
+.pager button { font: inherit; font-size: .85rem; min-width: 2.3rem; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.pager button:hover:not(:disabled):not(.cur) { border-color: var(--tape); }
+.pager button.cur { background: var(--navy); color: var(--navy-fg); border-color: var(--navy); cursor: default; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .gap { color: var(--muted); padding-inline: .2rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Pages"><a href="index.html">Marketing Plan</a><a href="problem-solutions.html">Problems and Solutions</a><a href="video-scripts.html" aria-current="page">Tamil Video Scripts</a><a href="tips.html">Style Tips</a></nav>
+    <span class="eyebrow">Video library · Draft for review</span>
+    <h1 class="ta">உங்களுக்கு அடுத்த மாசம் கல்யாணமா?</h1>
+    <p class="sub">1,500 Tamil video scripts for shirts, pants and blazers</p>
+    <p>Each card is one short video. The presenter asks the hook to camera, says the message, and ends with the shop line. Every script is in Tamil letters with Tanglish underneath, so anyone can read it on set.</p>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b class="mono">1,500</b><span>videos</span></div>
+      <div class="stat"><b class="mono">500</b><span>shirts</span></div>
+      <div class="stat"><b class="mono">500</b><span>pants</span></div>
+      <div class="stat"><b class="mono">500</b><span>blazers</span></div>
+      <div class="stat"><b class="mono">20</b><span>life moments each</span></div>
+    </div>
+    <div class="howto">
+      <div><b>0–3 s · Hook</b>Look into the camera and ask the question. Put the Tamil hook on screen as text.</div>
+      <div><b>3–15 s · Message</b>Show the problem, then the fix at the shop: measuring, fabric, fitting.</div>
+      <div><b>15–20 s · Shop line</b><span class="ta">Radha Mens, ருக்மணிபாளையம் Road, மன்னார்குடி. WhatsApp: 99446 44460</span></div>
+      <div><b>Rules</b>No prices, offers or ready-by dates. Show real customers only with their permission.</div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Product" id="prod"></div>
+      <label for="mom">Life moment <select id="mom"></select></label>
+      <label for="q">Search <input type="search" id="q" placeholder="கல்யாணம், interview, VSH-051…"></label>
+      <label for="size">Show <select id="size"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="pager" id="pager-top" aria-label="Pages"></div>
+    <div id="out"></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Source: SOCIAL-MEDIA/REELS/PENDING/Shirt-Videos-500.md, Pant-Videos-500.md and Blazer-Videos-500.md. Rebuild with <span class="mono">node tools/build-videos.js</span>. Status: draft, pending owner approval.</div>
+</footer>
+
+<script src="data/video-scripts-data.js"></script>
+<script>
+(function () {
+  const D = window.VIDEO_DATA;
+  const out = document.getElementById("out");
+  if (!D) { out.innerHTML = '<p class="empty">The data file did not load. Check that data/video-scripts-data.js is next to this page.</p>'; return; }
+  const SIZE_KEY = "video-size";
+  const PER = () => state.size || 1e9;
+  const CTA_TA = "Radha Mens, ருக்மணிபாளையம் Road, மன்னார்குடி. WhatsApp: 99446 44460";
+  const CTA_EN = "Radha Mens, Rukmanipalayam Road, Mannargudi. WhatsApp: 99446 44460";
+  const LABEL = { SH: "SHIRT", PT: "PANT", BZ: "BLAZER" };
+  const NOUN = { SH: "shirt", PT: "pants", BZ: "blazer" };
+  const state = { p: "SH", size: 25, m: "", q: "", page: 0 };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function shots(code, moment) {
+    return [
+      ["0–3 s", `Presenter faces the camera and asks the hook. Tamil hook as on-screen text.`],
+      ["3–8 s", `Show the moment (${moment.en.toLowerCase()}): the customer's problem with his ${NOUN[code]}.`],
+      ["8–15 s", `At the shop: measuring tape on the customer, fabric in daylight, or the fitting stage.`],
+      ["15–20 s", `Final look in the ${NOUN[code]}, then the shop front with the shop line on screen.`]
+    ];
+  }
+  function fullText(code, m, r) {
+    return `${r[0]} · ${m.ta} (${m.en})\n\n[HOOK]\n${r[1]}\n${r[2]}\n\n[MESSAGE]\n${r[3]}\n${r[4]}\n\n[SHOP LINE]\n${CTA_TA}\n${CTA_EN}\n\n[SHOTS]\n` +
+      shots(code, m).map(([t, s]) => `${t}: ${s}`).join("\n");
+  }
+
+  const prodEl = document.getElementById("prod");
+  D.products.forEach(pr => {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "p-" + pr.code; b.dataset.code = pr.code;
+    b.innerHTML = esc(pr.name) + "<small>500</small>";
+    b.addEventListener("click", () => { state.p = pr.code; state.m = ""; state.page = 0; fillMoments(); render(); });
+    prodEl.appendChild(b);
+  });
+  const momEl = document.getElementById("mom");
+  function fillMoments() {
+    const pr = D.products.find(x => x.code === state.p);
+    momEl.innerHTML = '<option value="">All 20 moments</option>' + pr.moments.map(m => `<option value="${m.id}">${esc(m.ta)} · ${esc(m.en)}</option>`).join("");
+    momEl.value = state.m;
+    prodEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.code === state.p)));
+  }
+  momEl.addEventListener("change", () => { state.m = momEl.value; state.page = 0; render(); });
+  document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; state.page = 0; render(); });
+
+  function rows() {
+    const q = state.q.trim().toLowerCase();
+    const pr = D.products.find(x => x.code === state.p);
+    const list = [];
+    pr.moments.forEach(m => {
+      if (state.m && m.id !== state.m) return;
+      m.items.forEach(r => { if (!q || (r.join(" ") + " " + m.ta + " " + m.en).toLowerCase().includes(q)) list.push({ m, r }); });
+    });
+    return list;
+  }
+
+
+  function renderPager(pages) {
+    ["pager", "pager-top"].forEach(pid => {
+      const pg = document.getElementById(pid);
+      if (!pg) return;
+      if (pages <= 1) { pg.innerHTML = ""; return; }
+      const cur = state.page, nums = [];
+      for (let i = 0; i < pages; i++) {
+        if (i === 0 || i === pages - 1 || Math.abs(i - cur) <= 2) nums.push(i);
+        else if (nums[nums.length - 1] !== "gap") nums.push("gap");
+      }
+      pg.innerHTML = `<button type="button" data-go="${cur - 1}" ${cur === 0 ? "disabled" : ""} aria-label="Previous page">‹ Prev</button>` +
+        nums.map(n => n === "gap" ? '<span class="gap">…</span>' : `<button type="button" data-go="${n}" aria-label="Page ${n + 1}"${n === cur ? ' class="cur" aria-current="page"' : ""}>${n + 1}</button>`).join("") +
+        `<button type="button" data-go="${cur + 1}" ${cur >= pages - 1 ? "disabled" : ""} aria-label="Next page">Next ›</button>`;
+      pg.querySelectorAll("button[data-go]").forEach(b => b.addEventListener("click", () => {
+        if (b.disabled || b.classList.contains("cur")) return;
+        state.page = +b.dataset.go; render();
+        (document.getElementById("pager-top") || out).scrollIntoView({ block: "start" });
+      }));
+    });
+  }
+  const sizeEl = document.getElementById("size");
+  try { const s = localStorage.getItem(SIZE_KEY); if (s !== null && ["0","10","25","50","100"].includes(s)) state.size = +s; } catch (e) {}
+  sizeEl.value = String(state.size);
+  sizeEl.addEventListener("change", () => { state.size = +sizeEl.value; state.page = 0; try { localStorage.setItem(SIZE_KEY, sizeEl.value); } catch (e) {} render(); });
+
+  function render() {
+    const list = rows();
+    const pages = Math.max(1, Math.ceil(list.length / PER()));
+    if (state.page >= pages) state.page = pages - 1;
+    const slice = list.slice(state.page * PER(), state.page * PER() + PER());
+    let html = "", last = null, open = false;
+    slice.forEach(({ m, r }) => {
+      if (m !== last) {
+        if (open) html += "</div>";
+        html += `<div class="mhead"><h2>${esc(m.ta)}</h2><span class="en">${esc(m.en)}</span><span class="mono">${m.id}</span></div><div class="list">`;
+        last = m; open = true;
+      }
+      html += `<article class="card" id="${r[0]}">
+        <div class="top"><span class="id">${r[0]}</span><span class="badge ${state.p}">${LABEL[state.p]}</span></div>
+        <p class="hook" lang="ta">${esc(r[1])}</p>
+        <p class="tl" lang="en">${esc(r[2])}</p>
+        <p class="msg" lang="ta">${esc(r[3])}</p>
+        <p class="tl" lang="en">${esc(r[4])}</p>
+        <div class="actions"><button type="button" class="btn copy" data-id="${r[0]}">Copy script</button><button type="button" class="btn shot" aria-expanded="false">Shot plan</button></div>
+        <div class="shots"><ol>${shots(state.p, m).map(([t, s]) => `<li><b>${t}</b> ${esc(s)}</li>`).join("")}</ol></div>
+      </article>`;
+    });
+    if (open) html += "</div>";
+    out.innerHTML = html || '<p class="empty">No videos match. Clear the search or choose "All 20 moments".</p>';
+    out.querySelectorAll(".btn.shot").forEach(b => b.addEventListener("click", () => {
+      const s = b.closest(".card").querySelector(".shots"); const o = s.classList.toggle("open"); b.setAttribute("aria-expanded", String(o));
+    }));
+    out.querySelectorAll(".btn.copy").forEach(b => b.addEventListener("click", () => {
+      const hit = list.find(x => x.r[0] === b.dataset.id);
+      const txt = fullText(state.p, hit.m, hit.r);
+      const ok = () => { b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy script"; b.classList.remove("done"); }, 1500); };
+      const fail = () => { b.textContent = "Copy blocked: select the text"; };
+      try { navigator.clipboard.writeText(txt).then(ok, fail); } catch (e) { fail(); }
+    }));
+    document.getElementById("count").textContent = `${list.length} of 500 · showing ${list.length ? state.page * PER() + 1 : 0}–${state.page * PER() + slice.length}`;
+    renderPager(pages);
+  }
+
+  // Deep link: video-scripts.html#VPT-120
+  const MAP = { VSH: "SH", VPT: "PT", VBZ: "BZ" };
+  function fromHash() {
+    const h = location.hash.match(/^#(VSH|VPT|VBZ)-(\d{3})$/);
+    if (!h) return false;
+    const code = MAP[h[1]], id = `${h[1]}-${h[2]}`;
+    const pr = D.products.find(x => x.code === code);
+    const m = pr.moments.find(mm => mm.items.some(r => r[0] === id));
+    if (!m) return false;
+    state.p = code; state.m = m.id; state.q = ""; state.page = Math.floor(m.items.findIndex(r => r[0] === id) / PER());
+    fillMoments(); render();
+    const el = document.getElementById(id); if (el) el.scrollIntoView({ block: "start" });
+    return true;
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (!fromHash()) { fillMoments(); render(); }
+})();
+</script>
+</body>
+</html>

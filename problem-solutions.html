@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radha Mens Problem Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<style>
+/* Layout: same order-book look as the plan page. Navy header, paper cards, tape-measure divider. Presentation styling only, not the brand palette. */
+:root {
+  --bg: #f5f6f8; --paper: #ffffff; --ink: #16202e; --muted: #5a6577; --line: #dde1e8;
+  --navy: #1b2a41; --navy-fg: #eef1f6; --tape: #d9a520; --tape-ink: #2a1f00;
+  --sh: #2f5d8a; --pt: #6b4f2a; --bz: #5b3f78; --ok: #2e7d4f; --soft: #eef1f6;
+  --f-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141c; --paper: #161d28; --ink: #e6eaf0; --muted: #9aa5b5; --line: #273142;
+  --navy: #0b111a; --navy-fg: #e6eaf0; --tape: #e0b23a; --tape-ink: #241a00;
+  --sh: #7fb0de; --pt: #d0ab7a; --bz: #b99ae0; --ok: #5fc08a; --soft: #1c2533; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141c; --paper: #161d28; --ink: #e6eaf0; --muted: #9aa5b5; --line: #273142;
+  --navy: #0b111a; --navy-fg: #e6eaf0; --tape: #e0b23a; --tape-ink: #241a00;
+  --sh: #7fb0de; --pt: #d0ab7a; --bz: #b99ae0; --ok: #5fc08a; --soft: #1c2533; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--navy); color: var(--navy-fg); padding-block: 2rem 2.2rem; }
+.hero .wrap { display: grid; gap: 1rem; }
+.hero .eyebrow { color: color-mix(in srgb, var(--navy-fg) 65%, transparent); }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; }
+.hero p { opacity: .88; max-width: 68ch; }
+nav.top { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; }
+nav.top a { color: var(--navy-fg); opacity: .8; text-decoration: none; border-bottom: 1px solid transparent; }
+nav.top a:hover { opacity: 1; border-bottom-color: var(--tape); }
+nav.top a[aria-current="page"] { opacity: 1; border-bottom-color: var(--tape); }
+.tape { height: 22px; background-color: var(--tape); background-image:
+  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 10px),
+  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 50px);
+  background-size: 100% 6px, 100% 12px; background-repeat: repeat-x; }
+
+main { padding-block: 2rem 3rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1.5rem; }
+.stat b { display: block; font-family: var(--f-display); font-size: 2.2rem; font-weight: 400; line-height: 1; }
+.stat span { font-size: .8rem; color: var(--muted); }
+.note { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; font-size: .88rem; color: var(--muted); margin-bottom: 1.5rem; }
+.note b { color: var(--ink); }
+
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem; }
+.controls label { font-size: .8rem; color: var(--muted); display: grid; gap: .25rem; min-width: 0; }
+select, input[type="search"] { font: inherit; font-size: .9rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); min-width: 0; max-width: 100%; }
+input[type="search"] { width: min(280px, 100%); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .88rem; padding: .5rem .85rem; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--navy-fg); }
+.seg small { opacity: .7; font-family: var(--f-mono); margin-left: .3rem; }
+.count { font-size: .85rem; color: var(--muted); margin-left: auto; }
+
+.cathead { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin: 1.5rem 0 .75rem; }
+.cathead h2 { font-size: 1.5rem; }
+.cathead span { font-size: .8rem; color: var(--muted); font-family: var(--f-mono); }
+.list { display: grid; gap: .7rem; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: grid; gap: .6rem; min-width: 0; }
+.card .top { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.id { font-family: var(--f-mono); font-size: .82rem; }
+.badge { font-size: .66rem; font-weight: 600; letter-spacing: .06em; padding: .1rem .45rem; border-radius: 4px; border: 1px solid currentColor; }
+.badge.SH { color: var(--sh); } .badge.PT { color: var(--pt); } .badge.BZ { color: var(--bz); }
+.cat { font-size: .78rem; color: var(--muted); }
+.problem { font-size: 1.02rem; font-weight: 500; }
+.problem.ta { font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif; font-weight: 600; line-height: 1.6; }
+.problem-en { font-size: .88rem; color: var(--muted); }
+.sit { font-size: .85rem; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem 1.2rem; font-size: .9rem; }
+.two > div { min-width: 0; }
+.lbl { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .1rem; }
+.sol .lbl { color: var(--ok); }
+details.script { border-top: 1px dashed var(--line); padding-top: .55rem; }
+details.script summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--ink); list-style: none; display: inline-flex; gap: .4rem; align-items: center; }
+details.script summary::-webkit-details-marker { display: none; }
+details.script summary::before { content: "▸"; color: var(--tape); transition: transform .15s; }
+details.script[open] summary::before { transform: rotate(90deg); }
+.scripts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem; margin-top: .7rem; }
+.block { background: var(--soft); border-radius: 6px; padding: .75rem .85rem; display: grid; gap: .45rem; align-content: start; min-width: 0; }
+.block .bh { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.block h3 { font-family: var(--f-body); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.block pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--f-body); font-size: .86rem; line-height: 1.5; }
+.copy { font: inherit; font-size: .75rem; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.copy.done { color: var(--ok); border-color: var(--ok); }
+.empty { padding: 2rem; text-align: center; color: var(--muted); }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .count { margin-left: 0; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { details.script summary::before { transition: none; } }
+
+.pager { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: center; margin-block: 1.2rem; }
+.pager:empty { display: none; }
+.pager button { font: inherit; font-size: .85rem; min-width: 2.3rem; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.pager button:hover:not(:disabled):not(.cur) { border-color: var(--tape); }
+.pager button.cur { background: var(--navy); color: var(--navy-fg); border-color: var(--navy); cursor: default; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .gap { color: var(--muted); padding-inline: .2rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Pages"><a href="index.html">Marketing Plan</a><a href="problem-solutions.html" aria-current="page">Problems and Solutions</a><a href="video-scripts.html">Tamil Video Scripts</a><a href="tips.html">Style Tips</a></nav>
+    <span class="eyebrow">Problem library · Draft for review</span>
+    <h1>1,500 customer problems,<br>each with a fix and a script</h1>
+    <p>Formal shirts, formal pants and blazers. Each problem comes with its cause and a solution. Open "Marketing script" on any card for a ready reel script, three-slide carousel copy and an Instagram caption.</p>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b class="mono" id="st-total">1,500</b><span>problems</span></div>
+      <div class="stat"><b class="mono">500</b><span>formal shirts</span></div>
+      <div class="stat"><b class="mono">500</b><span>formal pants</span></div>
+      <div class="stat"><b class="mono">500</b><span>blazers</span></div>
+      <div class="stat"><b class="mono">60</b><span>categories</span></div>
+    </div>
+    <p class="note"><b>Before posting:</b> solutions only claim services confirmed on radhamens.com, such as measurement, a fitting before finishing, measurements kept on file, alterations and delivery across India. Items marked "to be confirmed" need your OK first. Scripts contain no prices, offers or reviews.</p>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Product" id="prod"></div>
+      <label for="cat">Category <select id="cat"></select></label>
+      <label for="q">Search <input type="search" id="q" placeholder="collar, bike, வியர்வை, SH-120…"></label>
+      <label for="size">Show <select id="size"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="pager" id="pager-top" aria-label="Pages"></div>
+    <div id="out"></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Source: PROBLEM-SOLUTION/Shirts-500.md, Pants-500.md and Blazers-500.md. Rebuild the data with <span class="mono">node tools/build-psl.js</span>. Status: draft, pending owner approval.</div>
+</footer>
+
+<script src="data/problem-solutions-data.js"></script>
+<script>
+(function () {
+  const D = window.PSL_DATA;
+  const out = document.getElementById("out");
+  if (!D) { out.innerHTML = '<p class="empty">The data file did not load. Check that data/problem-solutions-data.js is next to this page.</p>'; return; }
+
+  const SIZE_KEY = "psl-size";
+  const PER = () => state.size || 1e9;
+  const CONTACT = { wa: "+91 99446 44460", call: "+91 99400 12200", web: "radhamens.com", place: "Rukmanipalayam Road, Mannargudi", hours: "Mon–Sat, 10 am – 9 pm" };
+  const P = {
+    SH: { noun: "formal shirt", label: "SHIRT", tags: "#RadhaMens #Mannargudi #FormalShirts #TailoredShirts #MensFormalWear #OfficeWear #MadeToMeasure #TamilNadu" },
+    PT: { noun: "formal pants", label: "PANT", tags: "#RadhaMens #Mannargudi #FormalPants #FormalTrousers #TailoredTrousers #MensFormalWear #OfficeWear #TamilNadu" },
+    BZ: { noun: "blazer", label: "BLAZER", tags: "#RadhaMens #Mannargudi #Blazer #TailoredBlazer #MensBlazer #MensFormalWear #MadeToMeasure #TamilNadu" }
+  };
+  const state = { p: "SH", size: 25, cat: "", q: "", page: 0 };
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dot = s => /[.!?…"]$/.test(s.trim()) ? s.trim() : s.trim() + ".";
+  const unq = s => s.replace(/^"|"$/g, "");
+
+  function scripts(code, r) {
+    const [id, problem, situation, cause, solution, hook, tamil] = r;
+    const taLine = tamil ? "\n" + tamil : "";
+    const p = P[code];
+    const reel =
+`REEL · ${id} · about 20 seconds
+[0–3s] HOOK (text on screen + voice)
+${hook}
+
+[3–7s] PROBLEM
+"${dot(unq(problem))}"
+(Show: ${situation.toLowerCase()})
+
+[7–12s] WHY IT HAPPENS
+${dot(cause)}
+
+[12–17s] THE FIX
+${dot(solution)}
+
+[17–20s] CTA
+Radha Mens, Mannargudi. Book your measurement on WhatsApp ${CONTACT.wa}.`;
+    const carousel =
+`SLIDE 1 · PROBLEM
+${hook}
+"${dot(unq(problem))}"${taLine}
+
+SLIDE 2 · SOLUTION
+Why it happens: ${dot(cause)}
+The fix: ${dot(solution)}
+
+SLIDE 3 · RADHA MENS
+Your ${p.noun}, made to your measurements.
+${CONTACT.place}
+WhatsApp ${CONTACT.wa} · ${CONTACT.web}
+${CONTACT.hours}`;
+    const caption =
+`${hook}
+
+"${dot(unq(problem))}"${taLine}
+
+Why it happens: ${dot(cause)}
+The fix: ${dot(solution)}
+
+At Radha Mens we measure you, fit the ${p.noun} on you before finishing, and keep your measurements on file for next time.
+
+📍 ${CONTACT.place}
+💬 WhatsApp ${CONTACT.wa}
+🌐 ${CONTACT.web}
+
+${p.tags}`;
+    return [["Reel script", reel], ["Carousel · 3 slides", carousel], ["Instagram caption", caption]];
+  }
+
+  const prodEl = document.getElementById("prod");
+  D.products.forEach(pr => {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "p-" + pr.code; b.dataset.code = pr.code;
+    b.innerHTML = esc(pr.name) + "<small>500</small>";
+    b.addEventListener("click", () => { state.p = pr.code; state.cat = ""; state.page = 0; fillCats(); render(); });
+    prodEl.appendChild(b);
+  });
+  const catEl = document.getElementById("cat");
+  function fillCats() {
+    const pr = D.products.find(x => x.code === state.p);
+    catEl.innerHTML = '<option value="">All 20 categories</option>' + pr.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    catEl.value = state.cat;
+    prodEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.code === state.p)));
+  }
+  catEl.addEventListener("change", () => { state.cat = catEl.value; state.page = 0; render(); });
+  document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; state.page = 0; render(); });
+
+  function rows() {
+    const q = state.q.trim().toLowerCase();
+    const pr = D.products.find(x => x.code === state.p);
+    const list = [];
+    pr.categories.forEach(c => {
+      if (state.cat && c.id !== state.cat) return;
+      c.items.forEach(r => { if (!q || r.join(" ").toLowerCase().includes(q) || c.name.toLowerCase().includes(q)) list.push({ c, r }); });
+    });
+    return list;
+  }
+
+  function card(code, c, r) {
+    return `<article class="card" id="${r[0]}">
+      <div class="top"><span class="id">${r[0]}</span><span class="badge ${code}">${P[code].label}</span><span class="cat">${esc(c.name)}</span></div>
+      ${r[6] ? `<p class="problem ta" lang="ta">${esc(r[6])}</p><p class="problem-en">${esc(r[1])}</p>` : `<p class="problem">${esc(r[1])}</p>`}
+      <p class="sit">Situation: ${esc(r[2])}</p>
+      <div class="two"><div><span class="lbl">Why it happens</span>${esc(dot(r[3]))}</div><div class="sol"><span class="lbl">Solution</span>${esc(dot(r[4]))}</div></div>
+      <details class="script" data-id="${r[0]}"><summary>Marketing script</summary><div class="scripts"></div></details>
+    </article>`;
+  }
+
+
+  function renderPager(pages) {
+    ["pager", "pager-top"].forEach(pid => {
+      const pg = document.getElementById(pid);
+      if (!pg) return;
+      if (pages <= 1) { pg.innerHTML = ""; return; }
+      const cur = state.page, nums = [];
+      for (let i = 0; i < pages; i++) {
+        if (i === 0 || i === pages - 1 || Math.abs(i - cur) <= 2) nums.push(i);
+        else if (nums[nums.length - 1] !== "gap") nums.push("gap");
+      }
+      pg.innerHTML = `<button type="button" data-go="${cur - 1}" ${cur === 0 ? "disabled" : ""} aria-label="Previous page">‹ Prev</button>` +
+        nums.map(n => n === "gap" ? '<span class="gap">…</span>' : `<button type="button" data-go="${n}" aria-label="Page ${n + 1}"${n === cur ? ' class="cur" aria-current="page"' : ""}>${n + 1}</button>`).join("") +
+        `<button type="button" data-go="${cur + 1}" ${cur >= pages - 1 ? "disabled" : ""} aria-label="Next page">Next ›</button>`;
+      pg.querySelectorAll("button[data-go]").forEach(b => b.addEventListener("click", () => {
+        if (b.disabled || b.classList.contains("cur")) return;
+        state.page = +b.dataset.go; render();
+        (document.getElementById("pager-top") || out).scrollIntoView({ block: "start" });
+      }));
+    });
+  }
+  const sizeEl = document.getElementById("size");
+  try { const s = localStorage.getItem(SIZE_KEY); if (s !== null && ["0","10","25","50","100"].includes(s)) state.size = +s; } catch (e) {}
+  sizeEl.value = String(state.size);
+  sizeEl.addEventListener("change", () => { state.size = +sizeEl.value; state.page = 0; try { localStorage.setItem(SIZE_KEY, sizeEl.value); } catch (e) {} render(); });
+
+  function render() {
+    const list = rows();
+    const pages = Math.max(1, Math.ceil(list.length / PER()));
+    if (state.page >= pages) state.page = pages - 1;
+    const slice = list.slice(state.page * PER(), state.page * PER() + PER());
+    let html = "", lastCat = null;
+    slice.forEach(({ c, r }) => {
+      if (c !== lastCat) { html += `<div class="cathead"><h2>${esc(c.name)}</h2><span>${c.id}</span></div>`; lastCat = c; }
+      html += card(state.p, c, r);
+    });
+    out.innerHTML = html || '<p class="empty">No problems match. Clear the search or choose "All 20 categories".</p>';
+    out.querySelectorAll("details.script").forEach(d => d.addEventListener("toggle", () => {
+      if (!d.open || d.dataset.ready) return;
+      const id = d.dataset.id; const hit = list.find(x => x.r[0] === id);
+      d.querySelector(".scripts").innerHTML = scripts(state.p, hit.r).map(([t, txt], i) =>
+        `<div class="block"><div class="bh"><h3>${t}</h3><button type="button" class="copy" data-i="${i}">Copy</button></div><pre>${esc(txt)}</pre></div>`).join("");
+      d.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+        const pre = b.closest(".block").querySelector("pre");
+        const ok = () => { b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1500); };
+        const fallback = () => { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents(pre); s.removeAllRanges(); s.addRange(rg); b.textContent = "Selected. Press Ctrl+C"; };
+        try { navigator.clipboard.writeText(pre.textContent).then(ok, fallback); } catch (e) { fallback(); }
+      }));
+      d.dataset.ready = "1";
+    }));
+    document.getElementById("count").textContent = `${list.length} of 500 · showing ${list.length ? state.page * PER() + 1 : 0}–${state.page * PER() + slice.length}`;
+    renderPager(pages);
+  }
+
+  // Deep link: problem-solutions.html#PT-120 opens that problem
+  function fromHash() {
+    const m = location.hash.match(/^#(SH|PT|BZ)-(\d{3})$/);
+    if (!m) return false;
+    const pr = D.products.find(x => x.code === m[1]);
+    const id = `${m[1]}-${m[2]}`;
+    const c = pr.categories.find(cc => cc.items.some(r => r[0] === id));
+    if (!c) return false;
+    state.p = m[1]; state.cat = c.id; state.q = ""; state.page = Math.floor(c.items.findIndex(r => r[0] === id) / PER());
+    fillCats(); render();
+    const el = document.getElementById(id);
+    const det = el && el.querySelector("details");
+    if (det) det.open = true;
+    if (el) el.scrollIntoView({ block: "start" });
+    return true;
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (!fromHash()) { fillCats(); render(); }
+})();
+</script>
+</body>
+</html>
